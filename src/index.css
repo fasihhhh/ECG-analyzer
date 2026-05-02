@@ -1,0 +1,98 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #050a0e;
+  --surface: #0d1821;
+  --border: rgba(255,255,255,0.06);
+  --border-accent: rgba(0,210,150,0.3);
+  --green: #00d296;
+  --green-dim: rgba(0,210,150,0.12);
+  --red: #ff4d6d;
+  --red-dim: rgba(255,77,109,0.12);
+  --amber: #f59e0b;
+  --amber-dim: rgba(245,158,11,0.12);
+  --blue: #3b82f6;
+  --text: #e8f0f5;
+  --muted: rgba(232,240,245,0.4);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 2px; }
+
+.glass {
+  background: rgba(13,24,33,0.8);
+  backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glass-green {
+  background: var(--green-dim);
+  border: 1px solid var(--border-accent);
+}
+
+.scanline {
+  position: relative;
+  overflow: hidden;
+}
+.scanline::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0; right: 0;
+  height: 40%;
+  background: linear-gradient(transparent, rgba(0,210,150,0.03), transparent);
+  animation: scan 4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes scan {
+  0% { top: -40%; }
+  100% { top: 100%; }
+}
+
+.pulse-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.8); }
+}
+
+.ecg-line {
+  stroke: var(--green);
+  stroke-width: 1.5;
+  fill: none;
+  filter: drop-shadow(0 0 4px var(--green));
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.5s ease forwards; }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer {
+  background: linear-gradient(90deg, var(--surface) 25%, rgba(0,210,150,0.08) 50%, var(--surface) 75%);
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
